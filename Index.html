@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Guru | From Suvalakshmi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #0a0a0c;
+            --accent-color: #ff2e63;
+            --secondary-accent: #08d9d6;
+            --text-color: #eaeaea;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: crosshair;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--primary-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-color); border-radius: 10px; }
+
+        /* Background Particle Canvas */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Overlay Entrance */
+        #entry-overlay {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+            transition: opacity 1.5s ease;
+        }
+
+        .start-btn {
+            padding: 20px 40px;
+            background: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            cursor: pointer;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-btn:hover {
+            background: var(--accent-color);
+            color: white;
+            box-shadow: 0 0 50px var(--accent-color);
+        }
+
+        /* Audio Controls */
+        #audio-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--glass-bg);
+            padding: 10px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Sections Styling */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Hero Section */
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 5rem;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #ff2e63, #08d9d6, #ff2e63);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientMove 3s linear infinite;
+        }
+
+        @keyframes gradientMove {
+            to { background-position: 200% center; }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-top: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 1.5s;
+        }
+
+        /* Quotes Cards */
+        .quote-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            width: 100%;
+            margin-top: 50px;
+        }
+
+        .quote-card {
+            background: var(--glass-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(15px);
+            transition: 0.5s;
+            position: relative;
+        }
+
+        .quote-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 40px rgba(255, 46, 99, 0.2);
+        }
+
+        .quote-card i {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        /* Timeline Journey */
+        .timeline {
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+        }
+
+        .timeline-item {
+            padding: 30px;
+            background: var(--glass-bg);
+            margin: 20px 0;
+            border-radius: 15px;
+            border-left: 4px solid var(--secondary-accent);
+            text-align: left;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: 1s;
+        }
+
+        .timeline-item.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Floating Hearts Container */
+        .heart-float {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp 4s linear forwards;
+        }
+
+        @keyframes floatUp {
+            to { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Heart Reveal Section */
+        .big-heart {
+            font-size: 150px;
+            color: var(--accent-color);
+            text-shadow: 0 0 50px var(--accent-color);
+            animation: pulse 1.5s infinite;
+            display: inline-block;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .names-together {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            margin-top: 20px;
+        }
+
+        .love-note {
+            max-width: 700px;
+            line-height: 1.8;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #ccc;
+        }
+
+        /* Scroll Progress Bar */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            z-index: 10000;
+        }
+
+        #progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, var(--accent-color), var(--secondary-accent));
+            width: 0%;
+        }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3rem; }
+            .names-together { font-size: 2.5rem; }
+            .quote-container { grid-template-columns: 1fr; }
+        }
+
+        /* Typing Effect Class */
+        .typing::after {
+            content: "|";
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Progress Bar -->
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <!-- Background Music -->
+    <!-- REPLACE THE URL BELOW WITH A LINK TO YOUR FAVORITE ROMANTIC SONG MP3 -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="entry-overlay">
+        <h2 style="margin-bottom: 30px; font-weight: 300; letter-spacing: 2px;">Waiting for Suvalakshmi's magic...</h2>
+        <button class="start-btn" onclick="startExperience()">Enter Guru's World</button>
+    </div>
+
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- SECTION 1: HERO -->
+    <section id="hero">
+        <h1 class="hero-title">Happy Birthday <br> Guru</h1>
+        <p class="hero-subtitle">You are the beat of my heart and the soul of my life. ✨</p>
+        <div style="margin-top: 50px; font-size: 2rem;">🎂 🎈 🕯️ 🎁</div>
+    </section>
+
+    <!-- SECTION 2: THE STORY -->
+    <section id="story">
+        <h2 style="font-family: 'Dancing Script'; font-size: 3.5rem; color: var(--secondary-accent); margin-bottom: 40px;">Our Journey...</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>The First Time We Met ❤️</h3>
+                <p>The world seemed to stop, and everything became brighter when you walked into my life.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Every Laugh Shared 😂</h3>
+                <p>No one makes me laugh quite like you do, Guru. Your smile is my favorite view.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Infinite Support 🤝</h3>
+                <p>Through every up and down, Suvalakshmi will always be by your side, holding your hand.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Today & Forever ♾️</h3>
+                <p>Another year older, another year wiser, and another year of us being perfectly "Us".</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: QUOTES -->
+    <section id="quotes">
+        <h2 style="margin-bottom: 50px; font-size: 2.5rem;">Why You're Special 💖</h2>
+        <div class="quote-container">
+            <div class="quote-card">
+                <p>"To the world, you may be one person, but to me, you are the world." 🌎</p>
+            </div>
+            <div class="quote-card">
+                <p>"I love you not only for what you are, but for what I am when I am with you." 👩‍❤️‍👨</p>
+            </div>
+            <div class="quote-card">
+                <p>"Every single day I am grateful that you were born. You make life a celebration." 🎉</p>
+            </div>
+            <div class="quote-card">
+                <p>"My love for you, Guru, has no depth; its boundaries are ever-expanding." 🌊</p>
+            </div>
+            <div class="quote-card">
+                <p>"You're the poem I never knew how to write, and this life is the story I've always wanted." 📖</p>
+            </div>
+            <div class="quote-card">
+                <p>"I hope your birthday is as beautiful and incredible as you are to me." 🌟</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: THE BIG MESSAGE -->
+    <section id="message">
+        <h2 style="font-family: 'Dancing Script'; font-size: 3rem; margin-bottom: 30px;">A Letter to My Guru...</h2>
+        <div class="love-note">
+            <p id="typing-text">
+                Dearest Guru, <br><br>
+                On this very special day, I want to take a moment to tell you how much you mean to me. 
+                You are my rock, my best friend, and my greatest adventure. Seeing you grow, 
+                achieve your dreams, and stay the wonderful person you are is my greatest joy. <br><br>
+                May this year bring you as much happiness as you have given me. 
+                I promise to keep annoying you, loving you, and cheering for you forever. <br><br>
+                Happy Birthday, My Love! 🎂✨
+            </p>
+        </div>
+    </section>
+
+    <!-- SECTION 5: THE FINAL REVEAL -->
+    <section id="final">
+        <div class="big-heart">❤️</div>
+        <div class="names-together">
+            <span style="color: var(--secondary-accent);">Guru</span> 
+            <span style="color: white;">+</span> 
+            <span style="color: var(--accent-color);">Suvalakshmi</span>
+        </div>
+        <p style="margin-top: 30px; letter-spacing: 10px; opacity: 0.7;">FOREVER & ALWAYS</p>
+        
+        <button class="start-btn" style="margin-top: 50px; font-size: 1rem;" onclick="location.reload()">Replay the Love</button>
+    </section>
+
+    <script>
+        // 1. Particle System
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.color = Math.random() > 0.5 ? '#ff2e63' : '#08d9d6';
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+
+            draw() {
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            for (let i = 0; i < 100; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        initParticles();
+        animate();
+
+        // 2. Start Experience Function
+        function startExperience() {
+            document.getElementById('entry-overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('entry-overlay').style.display = 'none';
+            }, 1500);
+            
+            const audio = document.getElementById('bgMusic');
+            audio.play().catch(e => console.log("Audio play prevented"));
+            
+            // Trigger Heart Rain
+            setInterval(createFloatingHeart, 500);
+        }
+
+        // 3. Floating Hearts on Click & Interval
+        function createFloatingHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.className = 'heart-float';
+            heart.style.left = (x || Math.random() * window.innerWidth) + 'px';
+            heart.style.top = (y || window.innerHeight) + 'px';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+
+        window.addEventListener('click', (e) => {
+            createFloatingHeart(e.clientX, e.clientY);
+        });
+
+        // 4. Scroll Reveal Logic
+        const observerOptions = { threshold: 0.2 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            observer.observe(item);
+        });
+
+        // 5. Progress Bar Logic
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        // 6. Interactive Cursor Glow
+        document.addEventListener('mousemove', (e) => {
+            const body = document.querySelector('body');
+            // Adding dynamic background light based on mouse
+            body.style.background = `radial-gradient(circle at ${e.clientX}px ${e.clientY}px, #1a1a2e 0%, #0a0a0c 50%)`;
+        });
+
+    </script>
+</body>
+</html>
